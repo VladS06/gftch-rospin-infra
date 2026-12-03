@@ -1,0 +1,26 @@
+ROSPIN Space Talks - Cloud Automation and Deployment Workshop - Submission
+
+Team name:    GeoFetch
+Team code:    gftch
+Members:
+  - Sarlea Vlad, VladS06
+  - Uriesu David
+  - Circa Andrei
+  - Berger Radu
+  - Mihai Maria
+  - Gurita Eduard
+
+Apps repository:   https://github.com/VladS06/gftch-rospin-apps
+Infra repository:  https://github.com/VladS06/gftch-rospin-infra
+Project repo:      https://github.com/GeoFetchCluj/ORTE (private)
+
+Live frontend:     https://rospin-ui-gftch-dev-d2cc.greenplant-95447fe4.germanywestcentral.azurecontainerapps.io
+Live backend:      https://rospin-api-gftch-dev-d2cc.greenplant-95447fe4.germanywestcentral.azurecontainerapps.io/docs
+
+Green runs:
+  terraform:  https://github.com/VladS06/gftch-rospin-infra/actions/runs/47182815750
+  backend:    https://github.com/VladS06/gftch-rospin-apps/actions/runs/47182405302
+  frontend:   https://github.com/VladS06/gftch-rospin-apps/actions/runs/47183669831
+
+What did your AI agent change? (one sentence)
+  Updated the frontend title in frontend/src/App.tsx for team GeoFetch (gftch) and fixed macOS Bash 3.2 compatibility in scripts/submission.sh.

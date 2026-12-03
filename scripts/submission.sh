@@ -21,8 +21,11 @@ readonly SETTINGS="$REPO_ROOT/bootstrap/bootstrap.env"
 [[ -f "$SETTINGS" ]] || { echo "ERROR: run ./bootstrap/bootstrap.sh first (bootstrap/bootstrap.env is missing)." >&2; exit 1; }
 [[ ! -f "$OUT" || "${1:-}" == "--force" ]] || { echo "ERROR: SUBMISSION.txt exists. Edit it by hand, or run: $0 --force" >&2; exit 1; }
 
-# shellcheck disable=SC1090
-source <(grep -E '^(GITHUB_OWNER|INFRA_REPO|APPS_REPO|TEAM_ID)=' "$SETTINGS")
+while IFS='=' read -r key value; do
+  case "$key" in
+    GITHUB_OWNER|INFRA_REPO|APPS_REPO|TEAM_ID) printf -v "$key" '%s' "$value" ;;
+  esac
+done <"$SETTINGS"
 
 frontend_url="$(cd "$TF_DIR" && terraform output -raw frontend_url)"
 backend_url="$(cd "$TF_DIR" && terraform output -raw backend_url)"
